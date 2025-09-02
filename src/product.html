@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Product</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <style>
+    :root {
+      --main-orange: #ff6b35;
+      --main-pink: #ff9472;
+      --promo-blue: #e7eafe;
+      --promo-yellow: #fff4e0;
+      --promo-gray: #f8f8f8;
+    }
+    body {
+      background: var(--promo-gray);
+      font-family: 'Segoe UI', sans-serif;
+      color: #333;
+    }
+    .navbar {
+      background: var(--main-brown);
+      box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+    }
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 2rem;
+      color: #fff !important;
+      letter-spacing: 1px;
+    }
+    .hero-banner {
+  background: url('prod_1.jpg') center center / cover no-repeat white;
+  height: 400px;
+  width: 100%;
+  border-radius: 0 0 50px 50px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 3px 24px rgba(97,48,14,0.13);
+}
+
+
+
+    .hero-content {
+      max-width: 600px;
+      margin-left: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-banner h1 {
+      font-weight: 900;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 0 3px 8px rgba(0,0,0,0.28);
+    }
+    .hero-banner p {
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+    .hero-btn {
+      background: var(--main-orange);
+      color: #fff;
+      border-radius: 2em;
+      font-weight: 700;
+      padding: 0.7rem 2.2rem;
+      border: none;
+      box-shadow: 0 2px 10px rgba(255,107,53,0.21);
+    }
+    .hero-btn:hover {
+      background: var(--main-pink);
+      color: #fff;
+    }
+    .promo-row {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      margin: 2rem 0 3.5rem 0;
+    }
+    .promo-card {
+      flex: 1 1 0;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 2px 12px rgba(97,48,14,0.08);
+      padding: 1.2rem 1.2rem 0.5rem 1.2rem;
+      min-width: 220px;
+      max-width: 340px;
+      position: relative;
+      text-align: center;
+      overflow: hidden;
+      font-size: 1rem;
+    }
+    .promo-card img {
+      height: 60px;
+      margin-bottom: .8rem;
+      object-fit: contain;
+    }
+    .promo-card.promo-yellow {background: var(--promo-yellow);}
+    .promo-card.promo-blue {background: var(--promo-blue);}
+    .promo-card .promo-title {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 0.2rem;
+      color: var(--main-brown);
+    }
+    .promo-card .promo-text {
+      font-size: 1em;
+      color: #444;
+      margin-bottom: .8rem;
+    }
+    .promo-card .btn {
+      background: var(--main-orange);
+      color: #fff;
+      border-radius: 18px;
+      font-weight: 600;
+      padding: 0.4rem 1.4rem;
+      margin-bottom: 1rem;
+    }
+    .promo-card .btn:hover {
+      background: var(--main-brown);
+      color: #fff;
+    }
+    .section-header {
+      font-size: 2rem;
+      font-weight:900;
+      margin-bottom: 2rem;
+      margin-top: 1rem;
+      letter-spacing: -1px;
+      color: var(--main-brown);
+      text-align:left;
+    }
+    .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 18px;
+      min-width: 200px;
+      max-width: 220px;
+      box-shadow: 0 2px 12px rgba(97,48,14,0.09);
+      padding: 1rem;
+      text-align: center;
+      flex: 1 1 0;
+      margin-bottom: 2rem;
+    }
+    .product-img {
+      width: 100%;
+      height: 110px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+    .product-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin: 10px 0 4px 0;
+      color: #444;
+    }
+    .product-price {
+      color: var(--main-orange);
+      font-weight: 700;
+      font-size: 1.06rem;
+    }
+    .product-rating {
+      font-size: 0.95rem;
+      color: #ffd700;
+      margin-bottom: 5px;
+    }
+    .product-desc {
+      color: #777;
+      font-size: .85em;
+      margin-bottom: 0.8em;
+      min-height:36px;
+    }
+    .btn-cart {
+      background: var(--main-orange);
+      color: #fff;
+      border-radius: 16px;
+      font-weight: 600;
+      padding: 0.35rem 1.1rem;
+      border: none;
+      transition: background 0.25s;
+    }
+    .btn-cart:hover {
+      background: var(--main-brown);
+      color: #ffd700;
+    }
+    .trending-row {
+  display: flex;
+  gap: 40px; /* adds space between trending section and side banner */
+}
+    .trending-section {
+      background: #fff;
+      border-radius: 18px;
+      padding: 1.6rem 2rem;
+      flex: 2 1 0;
+      box-shadow: 0 3px 12px rgba(97,48,14,0.08);
+    }
+    .trending-header {
+      font-size:1.4rem;font-weight:700;margin-bottom:.8rem;color:var(--main-brown);
+      letter-spacing:-.7px;
+    }
+    .trending-products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 products per row */
+  gap: 20px; /* space between product cards */
+}
+    .trending-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+    .trending-card img{height:60px;width:auto;margin-bottom:8px;}
+    .trending-title{font-size:1rem;font-weight:700;color:#444;}
+    .trending-price{color:var(--main-orange);font-weight:600;}
+    .trending-stars{color:#ffd700;font-size:.92em;}
+    .new-label{background:var(--main-pink);color:#fff;font-size:.8em;padding:1px 8px;border-radius:8px;position:absolute;top:9px;right:14px;}
+    .side-banner {
+      background: #f5f5ee;
+      border-radius: 18px;
+      padding: 2rem 2.5rem 1rem 2.5rem;
+      box-shadow: 0 1.5px 12px rgba(255,153,34,0.11);
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .side-banner .main-offer {font-size:1.34rem;font-weight:900;color:var(--main-orange);}
+    .side-banner .banner-desc {color:#555;margin-bottom:1.2rem;}
+    .side-banner .btn {
+      background: var(--main-orange);
+      color: #fff;
+      border-radius: 18px;
+      font-weight: 700;
+      padding: 0.43rem 1.7rem;
+    }
+    .testimonial-section {
+      padding: 2rem 0 1rem 0;
+      background: #fff7ee;
+      border-radius: 16px;
+      margin-bottom:3.5rem;
+      box-shadow:0 2px 8px rgba(97,48,14,0.07);
+      max-width:700px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+    .testimonial-content {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    .testimonial-img {
+      height:80px;
+      border-radius:16px;
+      object-fit:cover;
+      margin-right:1.2rem;
+    }
+    .testimonial-quote {
+      font-size: .99rem;
+      color: #333;
+      font-style: italic;
+    }
+    .testimonial-author {margin-top:.7rem;font-weight:600;color:var(--main-orange);}
+    .footer-bg {
+  position: relative;
+  background: linear-gradient(135deg, #8fd594 0%, #c8e6c9 100%);
+  color: #204021;
+  padding: 3rem 1rem 2rem 1rem;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  overflow: hidden;
+}
+
+/* Wavy SVG background for the top edge */
+.footer-bg::before {
+  content: "";
+  position: absolute;
+  top: -45px;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  z-index: 0;
+  background: url('data:image/svg+xml;utf8,<svg width="100%" height="70px" viewBox="0 0 1200 70" xmlns="http://www.w3.org/2000/svg"><path d="M0,30 C300,60 900,0 1200,40 L1200,0 L0,0 Z" fill="%238fd594"/></svg>') no-repeat top left / cover;
+}
+
+/* Layout tweaks */
+.footer-bg .container {
+  position: relative;
+  z-index: 1;
+}
+
+.footer-bg h4,
+.footer-bg h5 {
+  color: #184e2b;
+  font-weight: 600;
+}
+
+.footer-bg p,
+.footer-bg .small {
+  color: #295b32;
+  font-size: 1rem;
+}
+
+.footer-link {
+  color: #388e3c;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer-link:hover {
+  color: #184e2b;
+  text-decoration: underline;
+}
+
+/* Social icons style */
+.social-link {
+  color: #388e3c;
+  font-size: 1.35rem;
+  margin-right: 16px;
+  border-radius: 50%;
+  background: #c8e6c9;
+  padding: 8px;
+  transition: background 0.3s, color 0.3s;
+  box-shadow: 0 2px 8px rgba(33,100,70,0.08);
+}
+
+.social-link:hover {
+  background: #8fd594;
+  color: #184e2b;
+}
+
+/* Divider style */
+.footer-bg hr {
+  border-color: rgba(32,64,33,0.18);
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+  </style>
+  <script>
+    function scrollToProducts() {
+      document.getElementById('best-seller-products').scrollIntoView({ behavior: 'smooth' });
+    }
+    function addToCart(productName) {
+      const alertDiv = document.createElement('div');
+      alertDiv.className = 'alert alert-success alert-dismissible fade show position-fixed top-0 end-0 m-4';
+      alertDiv.style.zIndex = '2000';
+      alertDiv.innerHTML = '✔️ <b>' + productName + '</b> added to cart!<button type="button" class="btn-close" data-bs-dismiss="alert"></button>';
+      document.body.appendChild(alertDiv);
+      setTimeout(() => {
+        if (alertDiv) alertDiv.classList.remove('show');
+      }, 2000);
+    }
+  </script>
+</head>
+<body>
+
+
+<!-- HERO BANNER -->
+<section class="hero-banner mb-5">
+  <!-- Empty content for spacing only -->
+</section>
+
+
+<!-- PROMO CARDS -->
+<div class="container promo-row">
+  <div class="promo-card promo-yellow">
+    <img src="prod_2.png" alt="Dog Offer">
+    <div class="promo-title">Get <span style="color:var(--main-orange)">10% Off</span></div>
+    <div class="promo-text">Contrary to popular belief.</div>
+    <button class="btn" onclick="scrollToProducts()">Shop Now</button>
+  </div>
+  <div class="promo-card">
+    <img src="prod_3.png" alt="Dog Foods">
+    <div class="promo-title">Dogs Foods</div>
+    <div class="promo-text">Contrary to popular belief.</div>
+    <button class="btn" onclick="scrollToProducts()">Shop Now</button>
+  </div>
+  <div class="promo-card promo-blue">
+    <img src="prod_4.png" alt="Black Friday">
+    <div class="promo-title">Black Friday</div>
+    <div class="promo-text">Contrary to popular belief.</div>
+    <button class="btn" onclick="scrollToProducts()">Shop Now</button>
+  </div>
+</div>
+
+<!-- BEST SELLER PRODUCTS -->
+<div class="container mb-5" id="best-seller-products">
+  <div class="section-header">
+    Pawfect Favorites
+    <a href="#best-seller-products" onclick="scrollToProducts(); return false;" style="font-size:1rem;float:right;font-weight:400;color:var(--main-orange);margin-top:12px;"></a>
+  </div>
+  <div class="product-grid">
+    <div class="product-card">
+      <img src="prod_5.png" class="product-img" alt="Ainsworth">
+      <div class="product-title">₹30.50</div>
+      <div class="product-desc">Ainsworth Pet Nutrition</div>
+      <div class="product-rating">★★★★★ (5 Reviews)</div>
+      <button class="btn-cart" onclick="addToCart('Ainsworth Pet Nutrition')">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="prod_6.png" class="product-img" alt="Dog Chow">
+      <div class="product-title">₹28.00</div>
+      <div class="product-desc">Dog Chow For Pets</div>
+      <div class="product-rating">★★★★☆ (4 Reviews)</div>
+      <button class="btn-cart" onclick="addToCart('Dog Chow For Pets')">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="prod_7.png" class="product-img" alt="Hill's">
+      <div class="product-title">₹50.20</div>
+      <div class="product-desc">Hill's Pet Nutrition</div>
+      <div class="product-rating">★★★☆☆ (3 Reviews)</div>
+      <button class="btn-cart" onclick="addToCart('Hill\'s Pet Nutrition')">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="prod_8.png" class="product-img" alt="Mars">
+      <div class="product-title">₹79.28</div>
+      <div class="product-desc">Toys</div>
+      <div class="product-rating">★★★☆☆ (3 Reviews)</div>
+      <button class="btn-cart" onclick="addToCart('Mars PathCare Inc')">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="prod_9.png" class="product-img" alt="Prolife">
+      <div class="product-title">₹50.20</div>
+      <div class="product-desc">Bed Bear Paw</div>
+      <div class="product-rating">★★★★★ (5 Reviews)</div>
+      <button class="btn-cart" onclick="addToCart('Prolife Pet Foods')">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="prod_10.png" class="product-img" alt="Nutram">
+      <div class="product-title">₹100.28</div>
+      <div class="product-desc">kit</div>
+      <div class="product-rating">★★★★☆ (4 Reviews)</div>
+      <button class="btn-cart" onclick="addToCart('Nutram Petcare Inc')">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="prod_11.png" class="product-img" alt="Diamond Pet Foods">
+      <div class="product-title">₹30.50</div>
+      <div class="product-desc">Grooming</div>
+      <div class="product-rating">★★★★☆ (4 Reviews)</div>
+      <button class="btn-cart" onclick="addToCart('Diamond Pet Foods')">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="prod_12.png" class="product-img" alt="J M Smucker">
+      <div class="product-title">₹28.00</div>
+      <div class="product-desc">biscuits</div>
+      <div class="product-rating">★★★☆☆ (3 Reviews)</div>
+      <button class="btn-cart" onclick="addToCart('J M Smucker')">Add to Cart</button>
+    </div>
+    <div class="product-card">
+        <img src="https://i.pinimg.com/736x/a5/42/77/a54277c3ff196641e31accf6546be051.jpg" class="product-img" alt="Natural Balance" style="width: 100%; height: auto; object-fit: contain; object-position: center;">
+    </div>
+    <div class="product-card">
+      <img src="prod_14.png" class="product-img" alt="Gaines-Burgers">
+      <div class="product-title">₹25.28</div>
+      <div class="product-desc">Gaines-Burgers</div>
+      <div class="product-rating">★★☆☆☆ (2 Reviews)</div>
+      <button class="btn-cart" onclick="addToCart('Gaines-Burgers')">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="prod_13.png" class="product-img" alt="Natural Balance">
+      <div class="product-title">₹50.20</div>
+      <div class="product-desc">Natural Balance Pet Foods</div>
+      <div class="product-rating">★★★☆☆ (3 Reviews)</div>
+      <button class="btn-cart" onclick="addToCart('Natural Balance Pet Foods')">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="prod_14.png" class="product-img" alt="Gaines-Burgers">
+      <div class="product-title">₹25.28</div>
+      <div class="product-desc">Gaines-Burgers</div>
+      <div class="product-rating">★★☆☆☆ (2 Reviews)</div>
+      <button class="btn-cart" onclick="addToCart('Gaines-Burgers')">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<!-- TRENDING COLLECTION + SIDE BANNERS -->
+<div class="container trending-row mb-4">
+  <div class="trending-section">
+    <div class="trending-header">New Trending Collection</div>
+    <div class="trending-products">
+      <div class="trending-card" style="position:relative;">
+        <img src="prod_16.png" alt="Brown Beans">
+        <div class="new-label">NEW</div>
+        <div class="trending-title">walking gear</div>
+        <div class="trending-price">₹30.50</div>
+        <div class="trending-stars">★★★★★</div>
+      </div>
+      <div class="trending-card" style="position:relative;">
+        <img src="prod_17.png" alt="Unicorn Care">
+        <div class="new-label">NEW</div>
+        <div class="trending-title">brushes</div>
+        <div class="trending-price">₹30.50</div>
+        <div class="trending-stars">★★★★☆</div>
+      </div>
+      <div class="trending-card" style="position:relative;">
+        <img src="prod_18.png" alt="Spectrum">
+        <div class="new-label">NEW</div>
+        <div class="trending-title">flea/tick control</div>
+        <div class="trending-price">₹39.50</div>
+        <div class="trending-stars">★★★☆☆</div>
+      </div>
+      <div class="trending-card" style="position:relative;">
+        <img src="prod_19.png" alt="Pedigree">
+        <div class="new-label">NEW</div>
+        <div class="trending-title">Pedigree Profood's</div>
+        <div class="trending-price">₹30.50</div>
+        <div class="trending-stars">★★★☆☆</div>
+      </div>
+      <div class="trending-card" style="position:relative;">
+        <img src="prod_20.png" alt="Fat Dogs">
+        <div class="new-label">NEW</div>
+        <div class="trending-title">Fat Dogs Food</div>
+        <div class="trending-price">₹32.00</div>
+        <div class="trending-stars">★★☆☆☆</div>
+      </div>
+    </div>
+  </div>
+  <div class="side-banner">
+    <img src="prod_15.png" alt="Dog Offer" style="width:400px; height:600px; margin-top:2rem;">
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer-bg mt-5">
+  <div class="container text-center text-md-start">
+    <div class="row">
+
+      <!-- Brand -->
+      <div class="col-md-4 mb-3">
+        <h4><i class="bi bi-paw"></i> VetPawtner</h4>
+        <p>Happy pets, happy owners.</p>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-4 mb-3">
+        <h5>Contact Us</h5>
+        <p>
+          <i class="bi bi-envelope"></i>
+          <a href="mailto:support@vetpawtner.com" class="footer-link">support@vetpawtner.com</a><br>
+          <i class="bi bi-geo-alt"></i> Bangalore, India
+        </p>
+      </div>
+
+      <!-- Social -->
+      <div class="col-md-4 mb-3">
+        <h5>Follow Us</h5>
+        <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="social-link"><i class="bi bi-twitter"></i></a>
+      </div>
+    </div>
+
+    <hr>
+
+    <div class="text-center small mt-3">
+      &copy; 2025 <strong>VetPawtner</strong>. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
